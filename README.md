@@ -27,7 +27,7 @@
 | التنسيق | Tailwind CSS 4 عبر Vite |
 | قاعدة البيانات | MySQL 8 (وتعمل أيضًا على SQLite في الاختبارات) |
 | المصادقة | جلسات للواجهة + Laravel Sanctum للـ API |
-| الاختبارات | PHPUnit 12 (37 اختبارًا) |
+| الاختبارات | PHPUnit 12 (40 اختبارًا) |
 
 ## المزايا حسب الدور
 
@@ -151,7 +151,7 @@ curl -s http://localhost:8000/api/v1/products?category=electronics\&sort=price_a
 php artisan test
 ```
 
-37 اختبارًا تغطي: التسجيل والدخول وصلاحيات الأدوار، إخفاء المنتجات غير المعتمدة، الفلاتر، السلة، تقسيم الطلب على البائعين وخصم المخزون، انتقالات حالة الطلب وتزامن حالة الطلب الأب، اعتماد المتاجر والمنتجات، وواجهات الـ API. الاختبارات تعمل على SQLite في الذاكرة (`phpunit.xml`) فلا تحتاج قاعدة بيانات منفصلة.
+40 اختبارًا تغطي: التسجيل والدخول وصلاحيات الأدوار، إخفاء المنتجات غير المعتمدة، الفلاتر، السلة، تقسيم الطلب على البائعين وخصم المخزون، انتقالات حالة الطلب وتزامن حالة الطلب الأب، اعتماد المتاجر والمنتجات، وواجهات الـ API. الاختبارات تعمل على SQLite في الذاكرة (`phpunit.xml`) فلا تحتاج قاعدة بيانات منفصلة.
 
 ## بنية الكود
 
@@ -198,7 +198,7 @@ Sellers open a store, wait for admin approval, manage products and stock, and ha
 
 Key design point: one order is split into one `seller_orders` row per seller, each with its own status, shipping charge and commission; the parent order status is derived from those parts.
 
-Stack: Laravel 13.46 (PHP 8.4), Livewire 4, Tailwind CSS 4 + Vite, MySQL 8 (SQLite for tests), Sanctum. 37 PHPUnit tests.
+Stack: Laravel 13.46 (PHP 8.4), Livewire 4, Tailwind CSS 4 + Vite, MySQL 8 (SQLite for tests), Sanctum. 40 PHPUnit tests.
 
 Setup: `composer install`, `npm install`, `cp .env.example .env`, `php artisan key:generate`, create a `marketplace` MySQL database, `php artisan migrate --seed`, `npm run build`, `php artisan serve`.
 
