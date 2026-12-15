@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../../app/Enums/*.php';
+
+@theme {
+    --font-sans: 'Cairo', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand-50: #effcf9;
+    --color-brand-100: #c9f5ec;
+    --color-brand-200: #96e9db;
+    --color-brand-300: #5cd6c4;
+    --color-brand-400: #2bbca9;
+    --color-brand-500: #149e8e;
+    --color-brand-600: #0d7f74;
+    --color-brand-700: #0f655e;
+    --color-brand-800: #114f4b;
+    --color-brand-900: #123f3d;
+
+    --color-ink-50: #f7f8fa;
+    --color-ink-100: #eef0f4;
+    --color-ink-700: #334155;
+    --color-ink-900: #0f172a;
+}
+
+@layer base {
+    body {
+        @apply bg-ink-50 text-ink-900 antialiased;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2; @apply bg-brand-600 text-white hover:bg-brand-700;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2; @apply border border-ink-100 bg-white text-ink-700 hover:border-brand-300 hover:text-brand-700;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2; @apply text-ink-700 hover:bg-ink-100;
+    }
+
+    .card {
+        @apply rounded-2xl border border-ink-100 bg-white shadow-sm;
+    }
+
+    .field {
+        @apply w-full rounded-xl border border-ink-100 bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-semibold text-ink-700;
+    }
+
+    .badge {
+        @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset;
+    }
+
+    .table-wrap {
+        @apply overflow-x-auto rounded-2xl border border-ink-100 bg-white shadow-sm;
+    }
+
+    .data-table {
+        @apply w-full text-right text-sm;
+    }
+
+    .data-table thead th {
+        @apply whitespace-nowrap bg-ink-50 px-4 py-3 text-xs font-bold text-ink-700;
+    }
+
+    .data-table tbody td {
+        @apply border-t border-ink-100 px-4 py-3 align-middle;
+    }
+}
